@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- ===== LOGIN ===== -->
+    <div class="div-form section" id="login-section">
+        <h1>Login</h1>
+        <form id="login-form">
+            <div class="label_and_input">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" required>
+            </div>
+            <div class="label_and_input">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required>
+                <i class="material-icons eye-icon"
+                   onclick="togglePassword('login-password', this)">visibility_off</i>
+            </div>
+            <ul id="login-errors" class="error-list"></ul>
+            <button type="submit">Login</button>
+        </form>
+        <p class="account_text">
+            Don't have an account?
+            <a href="#" onclick="event.preventDefault(); navigate('signup')">Sign Up</a>
+        </p>
+    </div>
+
+    <!-- ===== SIGNUP ===== -->
+    <div class="div-form section hidden" id="signup-section">
+        <h1>Sign Up</h1>
+        <form id="signup-form">
+            <div class="label_and_input">
+                <label for="signup-username">Username</label>
+                <input type="text" id="signup-username" required>
+            </div>
+            <div class="label_and_input">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" required>
+            </div>
+            <div class="label_and_input">
+                <label for="signup-password2">Confirm Password</label>
+                <input type="password" id="signup-password2" required>
+            </div>
+            <ul id="signup-errors" class="error-list"></ul>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p class="account_text">
+            Already have an account?
+            <a href="#" onclick="event.preventDefault(); navigate('login')">Login</a>
+        </p>
+    </div>
+
+    <!-- ===== TODOS ===== -->
+    <div class="div-form section hidden" id="todo-section">
+        <div class="header">
+            <a href="#" onclick="event.preventDefault(); navigate('profile')" title="Profile">
+                <i class="material-icons">person</i>
+            </a>
+            <a href="#" onclick="event.preventDefault(); handleLogout()" title="Logout">
+                <i class="material-icons">logout</i>
+            </a>
+        </div>
+        <h1 id="todo-heading">Todos</h1>
+        <div class="content">
+            <form id="add-todo-form">
+                <div class="input-wrapper">
+                    <input type="text" id="todo-title" placeholder="new todo...">
+                    <button class="add-btn" type="submit">➕</button>
+                </div>
+                <hr>
+            </form>
+            <div id="todo-list"></div>
+        </div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div class="div-form section hidden" id="profile-section">
+        <div class="header">
+            <a href="#" onclick="event.preventDefault(); navigate('todo')" title="Back to Todos">
+                <i class="material-icons">arrow_back</i>
+            </a>
+            <a href="#" onclick="event.preventDefault(); handleLogout()" title="Logout">
+                <i class="material-icons">logout</i>
+            </a>
+        </div>
+        <h1>Profile</h1>
+        <div class="content" id="profile-content">
+            <div class="todo user-detail">
+                <h3>Name:</h3>
+                <p id="profile-name">—</p>
+            </div>
+            <div class="todo user-detail">
+                <h3>Lastname:</h3>
+                <p id="profile-lastname">—</p>
+            </div>
+            <div class="todo user-detail">
+                <h3>All Todos:</h3>
+                <p id="profile-all-todos">0</p>
+            </div>
+            <div class="todo user-detail">
+                <h3>Active Todos:</h3>
+                <p id="profile-active-todos">0</p>
+            </div>
+            <button type="button" onclick="showUpdateForm()">Complete Profile</button>
+        </div>
+        <div class="update-form hidden" id="update-form">
+            <form id="profile-form">
+                <div class="label_and_input">
+                    <label for="update-name">Name</label>
+                    <input type="text" id="update-name" required>
+                </div>
+                <div class="label_and_input">
+                    <label for="update-lastname">Lastname</label>
+                    <input type="text" id="update-lastname" required>
+                </div>
+                <ul id="profile-errors" class="error-list"></ul>
+                <div class="update-btn">
+                    <button type="button" onclick="hideUpdateForm()">Back</button>
+                    <button type="submit">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+
+</html>
