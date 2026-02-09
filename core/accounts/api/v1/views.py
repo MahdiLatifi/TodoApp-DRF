@@ -23,6 +23,7 @@ class RegistrationAPIView(generics.GenericAPIView):
 
 class UserAPIView(generics.GenericAPIView):
     serializer_class = UserSerializer
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, *args, **kwargs):
         user = get_object_or_404(User, pk=request.user.id)

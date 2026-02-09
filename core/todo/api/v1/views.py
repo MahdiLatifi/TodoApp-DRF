@@ -5,12 +5,13 @@ from rest_framework.decorators import action
 from django.shortcuts import get_object_or_404
 
 from .serializers import TodoSerializer
+from .permissions import IsAuthorOrReadOnly
 from ...models import Todo
 
 
 class TodoAPIViewSet(viewsets.ModelViewSet):
     serializer_class = TodoSerializer
-    # permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsAuthorOrReadOnly]
 
     def get_queryset(self):
         user = self.request.user
@@ -23,4 +24,3 @@ class TodoAPIViewSet(viewsets.ModelViewSet):
         todo.save()
         serializer = self.serializer_class(todo)
         return Response(serializer.data, status=status.HTTP_200_OK)
-
