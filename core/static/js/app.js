@@ -13,12 +13,12 @@
 // /api/todos/{id}/toggle/	PATCH	Toggles is_completed status
 
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
 const ENDPOINTS = {
-    login:   `${API_BASE}/auth/login/`,
-    signup:  `${API_BASE}/auth/signup/`,
-    refresh: `${API_BASE}/auth/token/refresh/`,
+    login:   `${API_BASE}/auth/login/`,         // done
+    signup:  `${API_BASE}/auth/signup/`,        // done
+    refresh: `${API_BASE}/auth/token/refresh/`, // done
     profile: `${API_BASE}/auth/profile/`,
     todos:   `${API_BASE}/todos/`,
 };
@@ -343,7 +343,7 @@ async function loadTodos() {
         }
 
         const data = await response.json();
-        
+
         // Handle both array response and paginated response
         const todos = Array.isArray(data) ? data : data.results || [];
 
@@ -453,7 +453,7 @@ async function handleAddTodo(e) {
 
         if (response.ok) {
             input.value = '';
-            
+
             // Check if empty state is showing, if so clear it
             const todoList = document.getElementById('todo-list');
             const emptyState = todoList.querySelector('.empty-state');
@@ -464,7 +464,7 @@ async function handleAddTodo(e) {
             // Insert new todo at the beginning (before completed todos)
             const todoHTML = createTodoHTML(data);
             const firstCompleted = todoList.querySelector('.deleted-todo');
-            
+
             if (firstCompleted) {
                 firstCompleted.insertAdjacentHTML('beforebegin', todoHTML);
             } else {
@@ -556,7 +556,7 @@ async function deleteTodo(todoId) {
             todoEl.style.animation = 'todoRemove 0.3s ease-out forwards';
             todoEl.addEventListener('animationend', () => {
                 todoEl.remove();
-                
+
                 // Check if list is empty
                 const todoList = document.getElementById('todo-list');
                 if (!todoList.querySelector('.todo')) {
@@ -589,7 +589,7 @@ async function deleteTodo(todoId) {
 // =============================================
 async function updateHeading() {
     const heading = document.getElementById('todo-heading');
-    
+
     try {
         const response = await apiRequest(ENDPOINTS.profile);
         if (response.ok) {
@@ -624,13 +624,13 @@ async function loadProfile() {
     try {
         // Load profile
         const profileResponse = await apiRequest(ENDPOINTS.profile);
-        
+
         if (!profileResponse.ok) {
             throw new Error('Failed to load profile');
         }
 
         const profileData = await profileResponse.json();
-        
+
         nameEl.textContent = profileData.first_name || '—';
         lastnameEl.textContent = profileData.last_name || '—';
 
@@ -640,11 +640,11 @@ async function loadProfile() {
 
         // Load todos count
         const todosResponse = await apiRequest(ENDPOINTS.todos);
-        
+
         if (todosResponse.ok) {
             const todosData = await todosResponse.json();
             const todos = Array.isArray(todosData) ? todosData : todosData.results || [];
-            
+
             const allCount = todos.length;
             const activeCount = todos.filter(t => !t.is_completed).length;
 
