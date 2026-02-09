@@ -5,6 +5,6 @@ from . import views
 app_name = 'api-v1'
 
 router = DefaultRouter()
-router.register('', views.TodoViewSet, basename='todos')
+router.register('', views.TodoAPIViewSet, basename='todos')
 
 urlpatterns = router.urls
