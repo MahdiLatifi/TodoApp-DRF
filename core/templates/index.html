@@ -40,7 +40,7 @@
     <!-- ===== SIGNUP ===== -->
     <div class="div-form section hidden" id="signup-section">
         <h1>Sign Up</h1>
-        <form id="signup-form">
+        <form id="signup-form">{% csrf_token %}
             <div class="label_and_input">
                 <label for="signup-username">Username</label>
                 <input type="text" id="signup-username" required>
@@ -76,6 +76,7 @@
         <div class="content">
             <form id="add-todo-form">
                 <div class="input-wrapper">
+                    {% csrf_token %}
                     <input type="text" id="todo-title" placeholder="new todo...">
                     <button class="add-btn" type="submit">➕</button>
                 </div>
@@ -116,7 +117,7 @@
             <button type="button" onclick="showUpdateForm()">Complete Profile</button>
         </div>
         <div class="update-form hidden" id="update-form">
-            <form id="profile-form">
+            <form id="profile-form">{% csrf_token %}
                 <div class="label_and_input">
                     <label for="update-name">Name</label>
                     <input type="text" id="update-name" required>

@@ -7,13 +7,13 @@
 // /api/auth/token/refresh/	POST	Refresh JWT token
 // /api/auth/profile/	GET	Returns user profile with first_name, last_name
 // /api/auth/profile/	PATCH	Updates first_name, last_name
-// /api/todos/	GET	Returns list of todos with id, title, is_completed
+// /api/todos/	GET	Returns list of todos with id, title, is_complete
 // /api/todos/	POST	Creates new todo
 // /api/todos/{id}/	DELETE	Deletes todo permanently
-// /api/todos/{id}/toggle/	PATCH	Toggles is_completed status
+// /api/todos/{id}/toggle/	PATCH	Toggles is_complete status
 
 
-const API_BASE = 'http://127.0.0.1:8000/api/v1';
+const API_BASE = 'http://localhost:8000//api/v1';
 
 const ENDPOINTS = {
     login:   `${API_BASE}/auth/login/`,         // done
@@ -70,9 +70,13 @@ const TokenManager = {
 // =============================================
 // API HELPER — auto-attaches JWT, handles 401
 // =============================================
+const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+
 async function apiRequest(url, options = {}) {
     const headers = {
         'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken,
         ...options.headers
     };
 
@@ -292,7 +296,10 @@ async function handleSignup(e) {
     try {
         const response = await fetch(ENDPOINTS.signup, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
             body: JSON.stringify({ username, password, password2 })
         });
 
@@ -379,8 +386,8 @@ function renderTodos(todos) {
     }
 
     // Separate active and completed todos
-    const activeTodos = todos.filter(t => !t.is_completed);
-    const completedTodos = todos.filter(t => t.is_completed);
+    const activeTodos = todos.filter(t => !t.is_complete);
+    const completedTodos = todos.filter(t => t.is_complete);
 
     // Sort: newest first (assuming higher id = newer)
     activeTodos.sort((a, b) => b.id - a.id);
@@ -398,7 +405,7 @@ function renderTodos(todos) {
 function createTodoHTML(todo) {
     const title = escapeHtml(truncateText(todo.title, 28));
     const fullTitle = escapeHtml(todo.title);
-    const isCompleted = todo.is_completed;
+    const isCompleted = todo.is_complete;
 
     if (isCompleted) {
         return `
@@ -507,7 +514,7 @@ async function toggleTodo(todoId) {
         // Alternative: if your API uses different endpoint structure
         // const response = await apiRequest(`${ENDPOINTS.todos}${todoId}/`, {
         //     method: 'PATCH',
-        //     body: JSON.stringify({ is_completed: !todoEl.classList.contains('deleted-todo') })
+        //     body: JSON.stringify({ is_complete: !todoEl.classList.contains('deleted-todo') })
         // });
 
         if (!response.ok) {
@@ -521,7 +528,7 @@ async function toggleTodo(todoId) {
         const newTodoHTML = createTodoHTML(data);
         todoEl.outerHTML = newTodoHTML;
 
-        const action = data.is_completed ? 'completed' : 'restored';
+        const action = data.is_complete ? 'completed' : 'restored';
         showToast(`Todo ${action}!`, 'success');
         updateHeading();
 
@@ -646,7 +653,7 @@ async function loadProfile() {
             const todos = Array.isArray(todosData) ? todosData : todosData.results || [];
 
             const allCount = todos.length;
-            const activeCount = todos.filter(t => !t.is_completed).length;
+            const activeCount = todos.filter(t => !t.is_complete).length;
 
             allTodosEl.textContent = allCount;
             activeTodosEl.textContent = activeCount;
