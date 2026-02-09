@@ -13,6 +13,13 @@ A simple todo app with minimal frontend and Django REST Framework API with simpl
 - RESTful API with Django REST Framework
 - Interactive API documentation (Swagger & ReDoc)
 
+## 🎥 Demo Video
+
+https://github.com/user-attachments/assets/ca58552f-5311-4a20-978d-8817a3e42922
+
+<!-- Alternative: If you prefer a clickable thumbnail -->
+<!-- [![Watch Demo](https://img.shields.io/badge/▶-Watch%20Demo-red?style=for-the-badge)](https://github.com/MahdiLatifi/TodoApp-DRF/assets/YOUR_USER_ID/your-video-file.mp4) -->
+
 ## 🛠️ Tech Stack
 
 **Frontend:**
@@ -43,7 +50,7 @@ cd TodoApp-DRF
 
 2. Run with Docker Compose:
 ```bash
-docker-compose up
+docker-compose up --build
 ```
 
 3. Access the application:
