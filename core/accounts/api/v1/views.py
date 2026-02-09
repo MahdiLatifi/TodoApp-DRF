@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404
 from .serializers import RegistrationSerializer, UserSerializer
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class RegistrationAPIView(generics.GenericAPIView):
@@ -13,10 +14,12 @@ class RegistrationAPIView(generics.GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        refresh = RefreshToken.for_user(user)
         data = {
             "id": user.id,
             "username": user.username,
-            "message": "Account created successfully"
+            "refresh": str(refresh),
+            "access": str(refresh.access_token),
         }
         return Response(data, status=status.HTTP_201_CREATED)
 
