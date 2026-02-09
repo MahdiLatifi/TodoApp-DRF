@@ -1,7 +1,9 @@
-from rest_framework import generics, status
+from rest_framework import generics, viewsets, status
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from .serializers import RegistrationSerializer
+from django.contrib.auth.models import User
+from django.shortcuts import get_object_or_404
+from .serializers import RegistrationSerializer, UserSerializer
 
 
 class RegistrationAPIView(generics.GenericAPIView):
@@ -17,3 +19,19 @@ class RegistrationAPIView(generics.GenericAPIView):
             "message": "Account created successfully"
         }
         return Response(data, status=status.HTTP_201_CREATED)
+
+
+class UserAPIView(generics.GenericAPIView):
+    serializer_class = UserSerializer
+
+    def get(self, request, *args, **kwargs):
+        user = get_object_or_404(User, pk=request.user.id)
+        serializer = self.get_serializer(user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def patch(self, request, *args, **kwargs):
+        user = get_object_or_404(User, pk=request.user.id)
+        serializer = self.get_serializer(user, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_200_OK)
