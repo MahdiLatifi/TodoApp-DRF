@@ -26,6 +26,9 @@ urlpatterns = [
 
     # APIs
     path('api/v1/', include('core.api_v1_urls')),
+
+    # API Authentication
+    path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
 ]
 # serving static and media for development
 if settings.DEBUG:
